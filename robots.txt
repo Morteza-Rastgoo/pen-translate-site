@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://morteza-rastgoo.github.io/pen-translate-site/sitemap.xml
+Sitemap: https://hellodelorus.com/point-translate/sitemap.xml
