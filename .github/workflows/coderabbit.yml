@@ -1,0 +1,35 @@
+# CodeRabbit — AI code review (https://coderabbit.ai)
+#
+# How CodeRabbit actually runs (2026 model):
+#   * It is a GitHub App. Once the owner installs it on this repo
+#     (app.coderabbit.ai -> "Login with GitHub" -> install), it reviews every
+#     PR automatically when the PR opens against the default branch. No
+#     workflow file is required for that.
+#   * This file is the standard CodeRabbit Actions workflow. It is what lets
+#     you trigger a review on demand from the "Actions" tab (workflow_dispatch)
+#     and keeps the coderabbitai[bot] from reviewing its own bot-authored PRs.
+#     It does not, by itself, make reviews happen.
+#
+# Review instructions live in `.coderabbit.yaml` (the version-controlled config
+# CodeRabbit reads) and, for the legacy filename, `coderabbit-ai.md` at the repo
+# root. See the PR body for the exact owner setup steps.
+
+name: CodeRabbit
+
+on:
+  pull_request_event:
+  workflow_dispatch:
+
+permissions:
+  pull-requests: write
+  checks: write
+  contents: read
+  comments: write
+
+jobs:
+  coderabbit:
+    # Don't let the bot review PRs it opened itself.
+    if: ${{ github.event.pull_request.user.login != 'coderabbitai[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: coderabbitai/action@v2
